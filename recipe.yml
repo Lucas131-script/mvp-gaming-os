@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=https://schema.bluebuild.org/recipe-v1.json
+name: mvp-gaming-os
+description: Beginner-focused, de-bloated gaming OS.
+base-image: ghcr.io/fedora-linux/kinoite
+fedora-version: 40
+
+modules:
+  - type: rpm-ostree
+    repos:
+      - https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-%s.noarch.rpm
+      - https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-%s.noarch.rpm
+    install:
+      - gamemode
+      - gamescope
+      - zenity
+
+  - type: flatpaks
+    system:
+      install:
+        - com.valvesoftware.Steam
+        - net.lutris.Lutris
+        - net.davidotek.pupgui2
+        - com.valvesoftware.Steam.Utility.MangoHud
